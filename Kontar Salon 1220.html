@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontar Beauty Center | Premium Beauty Salon in Sharjah</title>
+  <meta name="description" content="Kontar Beauty Center – Award-winning women-owned beauty salon in Sharjah. Expert hair, nails, skincare & more. Located in Sahara Centre, Al Nahda. Book now!" />
+  <meta name="keywords" content="beauty salon Sharjah, hair salon Sharjah, nail salon, gelish manicure, protein treatment, Sahara Centre beauty, Kontar Beauty" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose-gold: #c9a07a;
+      --deep-mauve: #6b3f5e;
+      --blush: #f5e6e8;
+      --cream: #fdf8f5;
+      --charcoal: #2c2023;
+      --soft-pink: #e8c4c4;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Jost', sans-serif; background-color: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(201,160,122,0.5); }
+      70%  { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(201,160,122,0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201,160,122,0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes starPop {
+      0%   { transform: scale(0); opacity: 0; }
+      60%  { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-fade-up   { animation: fadeInUp 0.8s ease forwards; }
+    .anim-fade-left { animation: fadeInLeft 0.8s ease forwards; }
+    .anim-fade-right{ animation: fadeInRight 0.8s ease forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.30s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.60s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.90s; }
+
+    .cta-pulse { animation: pulse-ring 2.4s infinite; }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    /* ===== NAVBAR ===== */
+    .nav-glass {
+      background: rgba(253, 248, 245, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,160,122,0.2);
+    }
+
+    /* ===== HERO ===== */
+    .hero-bg {
+      background: linear-gradient(135deg, #2c2023 0%, #4a2040 40%, #6b3f5e 70%, #c9a07a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a07a' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+    }
+
+    /* ===== SHIMMER TEXT ===== */
+    .shimmer-text {
+      background: linear-gradient(90deg, #c9a07a, #f5d9b5, #c9a07a, #e8b4b4, #c9a07a);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ===== SERVICE CARDS ===== */
+    .service-card {
+      background: white;
+      border: 1px solid rgba(201,160,122,0.15);
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(107,63,94,0.18);
+      border-color: rgba(201,160,122,0.5);
+    }
+    .service-card:hover .icon-wrap {
+      background: linear-gradient(135deg, #6b3f5e, #c9a07a);
+      color: white;
+    }
+    .icon-wrap {
+      background: var(--blush);
+      color: var(--deep-mauve);
+      transition: all 0.35s ease;
+    }
+
+    /* ===== REVIEW CARDS ===== */
+    .review-card {
+      background: white;
+      border: 1px solid rgba(201,160,122,0.12);
+      transition: all 0.3s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(107,63,94,0.12);
+    }
+
+    /* ===== DIVIDER ===== */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a07a);
+    }
+    .ornament::after { background: linear-gradient(90deg, #c9a07a, transparent); }
+
+    /* ===== BUTTON ===== */
+    .btn-primary {
+      background: linear-gradient(135deg, #c9a07a, #a07855);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #a07855, #6b3f5e);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201,160,122,0.45);
+    }
+    .btn-outline {
+      border: 2px solid #c9a07a;
+      color: #c9a07a;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: #c9a07a;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ===== STAR ANIMATION ===== */
+    .star-animated {
+      display: inline-block;
+      animation: starPop 0.4s ease both;
+    }
+
+    /* ===== BADGE ===== */
+    .women-badge {
+      background: linear-gradient(135deg, #f5e6e8, #e8c4c4);
+      border: 1px solid rgba(201,160,122,0.3);
+    }
+
+    /* ===== HOURS ===== */
+    .hours-row { border-bottom: 1px solid rgba(201,160,122,0.1); }
+    .hours-row:last-child { border-bottom: none; }
+
+    /* ===== MAP AREA ===== */
+    .map-placeholder {
+      background: linear-gradient(135deg, #2c2023 0%, #4a2040 60%, #6b3f5e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c9a07a' fill-opacity='0.07' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--rose-gold); border-radius: 10px; }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseGold: '#c9a07a',
+            deepMauve: '#6b3f5e',
+            blush: '#f5e6e8',
+            cream: '#fdf8f5',
+            charcoal: '#2c2023',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-cream">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="19" fill="url(#logoGrad)"/>
+        <path d="M12 14 Q19 10 26 14 Q26 24 19 28 Q12 24 12 14Z" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="19" cy="19" r="3" fill="white" opacity="0.9"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6b3f5e"/>
+            <stop offset="100%" stop-color="#c9a07a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <span class="serif font-bold text-xl text-charcoal tracking-wide">Kontar</span>
+        <span class="block text-xs font-light tracking-[0.2em] text-roseGold uppercase" style="margin-top:-3px; font-family:'Jost',sans-serif;">Beauty Center</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal">
+      <li><a href="#about" class="hover:text-roseGold transition-colors duration-200">About</a></li>
+      <li><a href="#services" class="hover:text-roseGold transition-colors duration-200">Services</a></li>
+      <li><a href="#reviews" class="hover:text-roseGold transition-colors duration-200">Reviews</a></li>
+      <li><a href="#hours" class="hover:text-roseGold transition-colors duration-200">Hours</a></li>
+      <li><a href="#contact" class="hover:text-roseGold transition-colors duration-200">Contact</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="https://wa.me/971501327938" target="_blank"
+       class="btn-primary hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg">
+      <i class="fab fa-whatsapp text-base"></i> Book Now
+    </a>
+
+    <!-- Mobile Menu Icon -->
+    <button id="menuToggle" class="md:hidden text-charcoal text-2xl">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="md:hidden hidden bg-cream border-t border-roseGold/20 px-6 py-4 space-y-3">
+    <a href="#about" class="block text-sm font-medium hover:text-roseGold transition-colors">About</a>
+    <a href="#services" class="block text-sm font-medium hover:text-roseGold transition-colors">Services</a>
+    <a href="#reviews" class="block text-sm font-medium hover:text-roseGold transition-colors">Reviews</a>
+    <a href="#hours" class="block text-sm font-medium hover:text-roseGold transition-colors">Hours</a>
+    <a href="#contact" class="block text-sm font-medium hover:text-roseGold transition-colors">Contact</a>
+    <a href="https://wa.me/971501327938" target="_blank"
+       class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold shadow-md">
+      <i class="fab fa-whatsapp"></i> Book Now
+    </a>
+  </div>
+</nav>
+
+<script>
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+</script>
+
+
+<!-- ===================== HERO ===================== -->
+<section class="hero-bg min-h-screen flex items-center justify-center pt-20 pb-16 px-6">
+  <!-- Blobs -->
+  <div class="hero-blob w-96 h-96 bg-roseGold top-10 -left-32" style="position:absolute;"></div>
+  <div class="hero-blob w-72 h-72 bg-deepMauve bottom-10 -right-20" style="position:absolute;"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 anim-fade-up">
+      <i class="fas fa-venus text-roseGold text-xs"></i>
+      <span class="text-white/90 text-xs font-medium tracking-widest uppercase">Women-Owned · Sahara Centre, Sharjah</span>
+      <i class="fas fa-venus text-roseGold text-xs"></i>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="serif font-bold text-white mb-6 leading-tight anim-fade-up delay-1"
+        style="font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1.1;">
+      Where Beauty<br/>
+      <span class="shimmer-text">Meets Elegance</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-white/75 text-lg md:text-xl max-w-2xl mx-auto mb-4 font-light leading-relaxed anim-fade-up delay-2">
+      Kontar Beauty Center is Sharjah's premier destination for luxurious hair, nail, and skincare treatments — crafted by passionate experts who care.
+    </p>
+
+    <!-- Rating Badge -->
+    <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-2xl px-6 py-3 mb-10 anim-fade-up delay-3">
+      <div class="flex gap-1">
+        <span class="star-animated delay-1"><i class="fas fa-star text-yellow-400 text-sm"></i></span>
+        <span class="star-animated delay-2"><i class="fas fa-star text-yellow-400 text-sm"></i></span>
+        <span class="star-animated delay-3"><i class="fas fa-star text-yellow-400 text-sm"></i></span>
+        <span class="star-animated delay-4"><i class="fas fa-star text-yellow-400 text-sm"></i></span>
+        <span class="star-animated delay-5"><i class="fas fa-star text-yellow-400 text-sm"></i></span>
+      </div>
+      <span class="text-white font-bold text-lg">4.8</span>
+      <span class="text-white/60 text-sm">/ 153 Google Reviews</span>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 anim-fade-up delay-4">
+      <a href="https://wa.me/971501327938" target="_blank"
+         class="cta-pulse btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-full text-base font-semibold shadow-2xl">
+        <i class="fab fa-whatsapp text-xl"></i>
+        Book an Appointment
+      </a>
+      <a href="tel:0501327938"
+         class="btn-outline inline-flex items-center gap-3 px-8 py-4 rounded-full text-base font-semibold">
+        <i class="fas fa-phone-alt text-sm"></i>
+        Call Us Now
+      </a>
+    </div>
+
+    <!-- Hero Image Strip -->
+    <div class="mt-16 grid grid-cols-3 gap-3 max-w-3xl mx-auto anim-fade-up delay-5">
+      <img src="https://picsum.photos/seed/hairsalon/400/280" alt="Hair Service" class="rounded-2xl object-cover w-full h-36 md:h-48 shadow-xl opacity-80 hover:opacity-100 transition-opacity duration-300" style="object-position:center top;"/>
+      <img src="https://picsum.photos/seed/nailsalon/400/280" alt="Nail Service" class="rounded-2xl object-cover w-full h-36 md:h-48 shadow-xl opacity-80 hover:opacity-100 transition-opacity duration-300 mt-6"/>
+      <img src="https://picsum.photos/seed/beautyspa/400/280" alt="Beauty Treatment" class="rounded-2xl object-cover w-full h-36 md:h-48 shadow-xl opacity-80 hover:opacity-100 transition-opacity duration-300"/>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== TRUST STRIP ===================== -->
+<section class="bg-white border-y border-roseGold/15 py-6 px-6" id="about">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div class="anim-fade-up">
+      <div class="serif text-4xl font-bold text-deepMauve">4.8★</div>
+      <p class="text-xs text-charcoal/60 mt-1 uppercase tracking-widest font-medium">Google Rating</p>
+    </div>
+    <div class="anim-fade-up delay-1">
+      <div class="serif text-4xl font-bold text-deepMauve">153+</div>
+      <p class="text-xs text-charcoal/60 mt-1 uppercase tracking-widest font-medium">Happy Clients</p>
+    </div>
+    <div class="anim-fade-up delay-2">
+      <div class="serif text-4xl font-bold text-deepMauve">10+</div>
+      <p class="text-xs text-charcoal/60 mt-1 uppercase tracking-widest font-medium">Expert Stylists</p>
+    </div>
+    <div class="anim-fade-up delay-3">
+      <div class="serif text-4xl font-bold text-deepMauve">100%</div>
+      <p class="text-xs text-charcoal/60 mt-1 uppercase tracking-widest font-medium">Women-Owned</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== ABOUT ===================== -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+
+    <!-- Image -->
+    <div class="relative anim-fade-left">
+      <img src="https://picsum.photos/seed/kontar-salon/700/600" alt="Kontar Beauty Center Interior"
+           class="rounded-3xl object-cover w-full h-96 md:h-[500px] shadow-2xl"/>
+      <!-- Floating Badge -->
+      <div class="float-anim absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-2xl p-5 border border-roseGold/20">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deepMauve to-roseGold flex items-center justify-center">
+            <i class="fas fa-award text-white text-lg"></i>
+          </div>
+          <div>
+            <p class="font-bold text-charcoal text-sm">Certified Excellence</p>
+            <p class="text-roseGold text-xs font-medium">Sharjah's Top Rated Salon</p>
+          </div>
+        </div>
+      </div>
+      <!-- Decorative -->
+      <div class="absolute -top-4 -left-4 w-24 h-24 rounded-full bg-blush opacity-60 blur-xl"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="anim-fade-right">
+      <div class="ornament mb-6">
+        <i class="fas fa-spa text-roseGold text-sm"></i>
+        <span class="text-roseGold text-xs font-medium uppercase tracking-[0.3em]">Our Story</span>
+      </div>
+
+      <h2 class="serif font-bold text-charcoal mb-6 leading-tight" style="font-size: clamp(2rem, 4vw, 3rem);">
+        A Sanctuary of<br/><em class="text-deepMauve">Beauty & Grace</em>
+      </h2>
+
+      <p class="text-charcoal/70 leading-relaxed mb-6 text-base">
+        Nestled in the heart of Sahara Centre on Al Nahda Street, Kontar Beauty Center is more than a salon — it's a haven designed exclusively for women. Founded with a vision of accessible luxury, our team of dedicated professionals brings years of expertise, passion, and care to every appointment.
+      </p>
+      <p class="text-charcoal/70 leading-relaxed mb-8 text-base">
+        From precision haircuts and vibrant color treatments to flawless gelish manicures and transformative protein therapies — we do it all with heart. Our welcoming staff and calm, elegant atmosphere ensure every visit is an experience to cherish.
+      </p>
+
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-3 mb-8">
+        <span class="women-badge px-4 py-2 rounded-full text-sm font-medium text-deepMauve">
+          <i class="fas fa-venus mr-1.5"></i> Women-Owned
+        </span>
+        <span class="women-badge px-4 py-2 rounded-full text-sm font-medium text-deepMauve">
+          <i class="fas fa-map-marker-alt mr-1.5"></i> Sahara Centre
+        </span>
+        <span class="women-badge px-4 py-2 rounded-full text-sm font-medium text-deepMauve">
+          <i class="fas fa-clock mr-1.5"></i> Open Daily
+        </span>
+      </div>
+
+      <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold shadow-lg">
+        Get Directions <i class="fas fa-arrow-right text-sm"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="py-24 px-6 bg-blush/40">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <div class="ornament mb-4">
+        <i class="fas fa-magic text-roseGold text-sm"></i>
+        <span class="text-roseGold text-xs font-medium uppercase tracking-[0.3em]">What We Offer</span>
+      </div>
+      <h2 class="serif font-bold text-charcoal mb-4 anim-fade-up" style="font-size: clamp(2rem, 4vw, 3.2rem);">
+        Our Premium <em class="text-deepMauve">Services</em>
+      </h2>
+      <p class="text-charcoal/60 max-w-xl mx-auto text-base">
+        Every treatment is performed with precision, premium products, and a personal touch that makes you feel extraordinary.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Card 1: Hair Coloring -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-paint-brush"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Hair Coloring</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Expert hair coloring, highlights, balayage, and ombre — bringing your vision to vibrant, stunning life.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 2: Haircut & Styling -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-1">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-cut"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Haircut & Styling</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">From precision trims to blowouts and stylish updos — our master stylists shape every strand perfectly.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 3: Protein Treatment -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-2">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-flask"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Protein Treatment</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Restore strength, shine, and smoothness to your hair with our premium protein and keratin therapies.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 4: Gelish Manicure -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-3">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-hand-sparkles"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Gelish Manicure</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Long-lasting, chip-free gel manicures in a spectrum of colors — elegant, durable, and utterly beautiful.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 5: Pedicure -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-4">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-spa"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Luxury Pedicure</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Indulge in a pampering pedicure experience with nourishing soaks, exfoliation, and polished perfection.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 6: Eyebrows & Lashes -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-5">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-eye"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Brows & Lashes</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Perfectly shaped eyebrows and eyelash extensions that frame your face and elevate your natural beauty.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 7: Skincare & Facial -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Skincare & Facials</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Revitalize your skin with targeted facials and skincare treatments customized to your skin type and goals.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 8: Kids Haircut -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-1">
+        <div class="icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-xl">
+          <i class="fas fa-child"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-charcoal mb-2">Kids' Haircuts</h3>
+        <p class="text-charcoal/60 text-sm leading-relaxed">Gentle, fun haircuts for your little ones in a safe and nurturing environment that kids (and moms!) love.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Explore</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 9: Bridal -->
+      <div class="service-card rounded-3xl p-7 shadow-md anim-fade-up delay-2"
+           style="background: linear-gradient(135deg, #2c2023, #6b3f5e);">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center mb-5 text-xl text-roseGold">
+          <i class="fas fa-gem"></i>
+        </div>
+        <h3 class="serif font-bold text-xl text-white mb-2">Bridal Packages</h3>
+        <p class="text-white/60 text-sm leading-relaxed">Exclusive bridal beauty packages to ensure you shine on your most special day. From head to toe, we've got you.</p>
+        <div class="mt-5 flex items-center gap-2 text-roseGold text-sm font-medium">
+          <span>Enquire Now</span><i class="fas fa-arrow-right text-xs"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== REVIEWS ===================== -->
+<section id="reviews" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="ornament mb-4">
+        <i class="fas fa-star text-roseGold text-sm"></i>
+        <span class="text-roseGold text-xs font-medium uppercase tracking-[0.3em]">Client Stories</span>
+      </div>
+      <h2 class="serif font-bold text-charcoal mb-4 anim-fade-up" style="font-size: clamp(2rem, 4vw, 3.2rem);">
+        What Our Clients <em class="text-deepMauve">Say</em>
+      </h2>
+
+      <!-- Rating Summary -->
+      <div class="inline-flex items-center gap-4 bg-white rounded-2xl shadow-lg px-8 py-5 border border-roseGold/15 mt-4 anim-fade-up delay-1">
+        <div class="text-center">
+          <div class="serif text-5xl font-bold text-charcoal">4.8</div>
+          <div class="flex gap-1 justify-center mt-1">
+            <i class="fas fa-star text-yellow-400 text-sm"></i>
+            <i class="fas fa-star text-yellow-400 text-sm"></i>
+            <i class="fas fa-star text-yellow-400 text-sm"></i>
+            <i class="fas fa-star text-yellow-400 text-sm"></i>
+            <i class="fas fa-star text-yellow-400 text-sm"></i>
+          </div>
+          <p class="text-charcoal/50 text-xs mt-1">153 Reviews</p>
+        </div>
+        <div class="w-px h-16 bg-roseGold/20"></div>
+        <div class="space-y-1 text-left">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-charcoal/50 w-3">5</span>
+            <div class="w-32 h-2 bg-blush rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-deepMauve to-roseGold rounded-full" style="width:88%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-charcoal/50 w-3">4</span>
+            <div class="w-32 h-2 bg-blush rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-deepMauve to-roseGold rounded-full" style="width:10%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-charcoal/50 w-3">3</span>
+            <div class="w-32 h-2 bg-blush rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-deepMauve to-roseGold rounded-full" style="width:2%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="grid md:grid-cols-3 gap-7">
+
+      <!-- Review 1 -->
+      <div class="review-card rounded-3xl p-7 shadow-md anim-fade-up">
+        <div class="flex gap-1 mb-4">
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-charcoal/75 text-sm leading-relaxed mb-5 italic serif" style="font-size:1rem;">
+          "Highly recommend Kontar Salon! This was my second visit, and once again, they exceeded my expectations. ♥️ The first time, they did an amazing job coloring my hair, and this time, I got a gelish manicure and pedicure that turned out beautifully."
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-roseGold/10">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-deepMauve to-roseGold flex items-center justify-center text-white text-sm font-bold">M</div>
+          <div>
+            <p class="font-semibold text-charcoal text-sm">Micaela Sgros</p>
+            <p class="text-charcoal/40 text-xs">Google Review · 2 photos</p>
+          </div>
+          <div class="ml-auto">
+            <img src="https://www.google.com/favicon.ico" alt="Google" class="w-4 h-4 opacity-50"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card rounded-3xl p-7 shadow-md anim-fade-up delay-1"
+           style="background: linear-gradient(160deg, #2c2023 0%, #4a2040 100%);">
+        <div class="flex gap-1 mb-4">
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed mb-5 italic serif" style="font-size:1rem;">
+          "Best salon ever! I did my hair with the most talented hairdresser Rawaa and I love her work a lot! I also did my nails gelish and it was really nice. Also Madam Lujain was so welcoming and friendly. Best staff and atmosphere."
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-roseGold to-yellow-300 flex items-center justify-center text-white text-sm font-bold">H</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Helz Khalil</p>
+            <p class="text-white/40 text-xs">Google Review · 1 photo</p>
+          </div>
+          <div class="ml-auto">
+            <img src="https://www.google.com/favicon.ico" alt="Google" class="w-4 h-4 opacity-40"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card rounded-3xl p-7 shadow-md anim-fade-up delay-2">
+        <div class="flex gap-1 mb-4">
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+          <i class="fas fa-star text-yellow-400 text-sm"></i>
+        </div>
+        <p class="text-charcoal/75 text-sm leading-relaxed mb-5 italic serif" style="font-size:1rem;">
+          "Friendly and lovely staff, had the protein treatment for my hair and very happy with the results. Thank you Ms Yumna for your patience and precise work. I am back today after a week for my 3-year-old's haircut ❤️"
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-roseGold/10">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-deepMauve to-roseGold flex items-center justify-center text-white text-sm font-bold">T</div>
+          <div>
+            <p class="font-semibold text-charcoal text-sm">Tamader Al Rabieah</p>
+            <p class="text-charcoal/40 text-xs">Local Guide · 41 reviews</p>
+          </div>
+          <div class="ml-auto">
+            <img src="https://www.google.com/favicon.ico" alt="Google" class="w-4 h-4 opacity-50"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-10">
+      <a href="https://www.google.com/maps/search/Kontar+Beauty+Center+Sharjah" target="_blank"
+         class="btn-outline inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold">
+        <i class="fab fa-google text-sm"></i> Read All 153 Reviews
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== HOURS ===================== -->
+<section id="hours" class="py-20 px-6 bg-blush/40">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-12">
+      <div class="ornament mb-4">
+        <i class="fas fa-clock text-roseGold text-sm"></i>
+        <span class="text-roseGold text-xs font-medium uppercase tracking-[0.3em]">Opening Hours</span>
+      </div>
+      <h2 class="serif font-bold text-charcoal mb-2 anim-fade-up" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem);">
+        We're Here When <em class="text-deepMauve">You Need Us</em>
+      </h2>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-roseGold/15 overflow-hidden anim-fade-up delay-1">
+      <!-- Open Now Banner -->
+      <div class="bg-gradient-to-r from-deepMauve to-roseGold px-7 py-4 flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-400 shadow-lg animate-pulse"></span>
+        <span class="text-white font-semibold text-sm tracking-wide">Open Now · Closing at 11 PM</span>
+      </div>
+
+      <!-- Hours List -->
+      <div class="p-7 space-y-0">
+        <div class="hours-row flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Monday</span>
+          <span class="text-charcoal/60 text-sm">10:00 AM – 11:00 PM</span>
+        </div>
+        <div class="hours-row flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Tuesday</span>
+          <span class="text-charcoal/60 text-sm">10:00 AM – 11:00 PM</span>
+        </div>
+        <div class="hours-row flex justify-between py-4 px-2 bg-blush/30 rounded-xl -mx-2 px-4">
+          <span class="font-semibold text-deepMauve text-sm">Wednesday <span class="text-xs text-roseGold ml-2 font-medium">(Today)</span></span>
+          <span class="text-deepMauve font-semibold text-sm">10:00 AM – 11:00 PM</span>
+        </div>
+        <div class="hours-row flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Thursday</span>
+          <span class="text-charcoal/60 text-sm">10:00 AM – 11:45 PM</span>
+        </div>
+        <div class="hours-row flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Friday</span>
+          <span class="text-charcoal/60 text-sm">1:00 AM – 11:00 PM</span>
+        </div>
+        <div class="hours-row flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Saturday</span>
+          <span class="text-charcoal/60 text-sm">10:00 AM – 11:00 PM</span>
+        </div>
+        <div class="flex justify-between py-4 px-2">
+          <span class="font-medium text-charcoal text-sm">Sunday</span>
+          <span class="text-charcoal/60 text-sm">10:00 AM – 11:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== CONTACT & LOCATION ===================== -->
+<section id="contact" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16">
+      <div class="ornament mb-4">
+        <i class="fas fa-map-marker-alt text-roseGold text-sm"></i>
+        <span class="text-roseGold text-xs font-medium uppercase tracking-[0.3em]">Find Us</span>
+      </div>
+      <h2 class="serif font-bold text-charcoal mb-4 anim-fade-up" style="font-size: clamp(2rem, 4vw, 3.2rem);">
+        Contact & <em class="text-deepMauve">Location</em>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+      <!-- Contact Info -->
+      <div class="lg:col-span-2 space-y-6 anim-fade-left">
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/971501327938" target="_blank"
+           class="group flex items-center gap-5 bg-white rounded-2xl shadow-md border border-roseGold/15 p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center text-green-500 text-2xl group-hover:bg-green-500 group-hover:text-white transition-all duration-300">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div>
+            <p class="text-xs text-charcoal/50 font-medium uppercase tracking-widest mb-1">WhatsApp Us</p>
+            <p class="font-semibold text-charcoal text-base">+971 50 132 7938</p>
+            <p class="text-xs text-green-500 font-medium mt-0.5">Tap to chat instantly</p>
+          </div>
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:0501327938"
+           class="group flex items-center gap-5 bg-white rounded-2xl shadow-md border border-roseGold/15 p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-deepMauve text-2xl group-hover:bg-deepMauve group-hover:text-white transition-all duration-300">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div>
+            <p class="text-xs text-charcoal/50 font-medium uppercase tracking-widest mb-1">Call Us</p>
+            <p class="font-semibold text-charcoal text-base">050 132 7938</p>
+            <p class="text-xs text-roseGold font-medium mt-0.5">Available during working hours</p>
+          </div>
+        </a>
+
+        <!-- Location -->
+        <div class="flex items-center gap-5 bg-white rounded-2xl shadow-md border border-roseGold/15 p-6">
+          <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-deepMauve text-2xl flex-shrink-0">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div>
+            <p class="text-xs text-charcoal/50 font-medium uppercase tracking-widest mb-1">Address</p>
+            <p class="font-semibold text-charcoal text-sm leading-relaxed">Al Nahda St, Hay Al Nahda,<br/>Sahara Centre, Sharjah, UAE</p>
+          </div>
+        </div>
+
+        <!-- Women Owned Badge -->
+        <div class="women-badge rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deepMauve to-roseGold flex items-center justify-center">
+            <i class="fas fa-venus text-white text-lg"></i>
+          </div>
+          <div>
+            <p class="font-bold text-deepMauve text-sm">Proudly Women-Owned</p>
+            <p class="text-charcoal/60 text-xs mt-0.5">A safe, welcoming space for all women</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Placeholder -->
+      <div class="lg:col-span-3 anim-fade-right">
+        <div class="map-placeholder rounded-3xl overflow-hidden shadow-2xl" style="height: 420px;">
+          <div class="relative z-10 h-full flex flex-col items-center justify-center text-center p-10">
+            <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur flex items-center justify-center mb-5 float-anim">
+              <i class="fas fa-map-marker-alt text-roseGold text-3xl"></i>
+            </div>
+            <h3 class="serif text-white font-bold text-2xl mb-2">Kontar Beauty Center</h3>
+            <p class="text-white/60 text-sm mb-6">Sahara Centre, Al Nahda, Sharjah</p>
+            <a href="https://maps.google.com/?q=Kontar+Beauty+Center+Sahara+Centre+Sharjah" target="_blank"
+               class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold shadow-lg">
+              <i class="fas fa-directions"></i> Open in Google Maps
+            </a>
+            <p class="text-white/30 text-xs mt-5 font-mono">79XC+2V Sharjah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="mt-16 rounded-3xl overflow-hidden shadow-2xl anim-fade-up"
+         style="background: linear-gradient(135deg, #2c2023 0%, #6b3f5e 50%, #c9a07a 100%);">
+      <div class="p-10 md:p-14 text-center">
+        <h3 class="serif font-bold text-white mb-4" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem);">
+          Ready to Feel <em>Beautiful?</em>
+        </h3>
+        <p class="text-white/70 mb-8 max-w-md mx-auto text-base">
+          Book your appointment today and let our expert team transform your look and lift your spirit.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://wa.me/971501327938" target="_blank"
+             class="cta-pulse bg-white text-deepMauve inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold shadow-xl hover:bg-roseGold hover:text-white transition-all duration-300">
+            <i class="fab fa-whatsapp text-xl text-green-500"></i>
+            WhatsApp to Book
+          </a>
+          <a href="tel:0501327938"
+             class="border-2 border-white/40 text-white inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all duration-300">
+            <i class="fas fa-phone-alt"></i>
+            050 132 7938
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<div style="text-align: center; padding: 2rem; background-color: #0f172a; color: #fff; margin-top: 4rem;">
+  <p style="margin: 0; font-size: 14px; opacity: 0.9;">&copy; 2026 Kontar Beauty Center. All Rights Reserved.</p>
+  <p style="margin-top: 5px; font-size: 12px; opacity: 0.5;">Powered by ZAQ Technologies</p>
+</div>
+
+</body>
+</html>
